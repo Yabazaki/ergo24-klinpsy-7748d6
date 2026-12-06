@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#013025">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lernpodcast Klinische Psychologie mit Folien (Ergo 24).">
+<title>Klinische Psychologie – Podcast mit Folien</title>
+<link rel="icon" href="thumbs/thumb-01.jpg" type="image/jpeg">
+<style>
+:root{
+  --bg:#f4efe6;
+  --ink:#13221c;
+  --green:#013025;
+  --green-2:#1a4a3c;
+  --accent:#2f6f56;
+  --cream:#fffaf2;
+  --line:#d9d0c1;
+  --muted:#5c6b64;
+  --lea:#6b3a5a;
+  --jonas:#1f4e6b;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-t:env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.4}
+body{min-height:100dvh;padding-bottom:var(--safe-b)}
+.wrap{max-width:980px;margin:0 auto;padding:10px 12px 28px;padding-top:calc(10px + var(--safe-t))}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 10px}
+header h1{font-size:1.05rem;margin:0;color:var(--green);letter-spacing:.01em}
+header p{margin:0;font-size:.8rem;color:var(--muted)}
+.stage{background:#01231c;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 8px 28px rgba(1,48,37,.18)}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#01231c}
+.caption{display:flex;gap:10px;align-items:flex-start;background:var(--green);color:#f4efe6;
+  padding:10px 12px;min-height:3.2rem;font-size:.95rem}
+.caption.hidden{display:none}
+.who{flex:0 0 auto;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--accent);color:#fff;border-radius:999px;padding:4px 9px;margin-top:1px}
+.who.jonas{background:var(--jonas)}
+.who.lea{background:var(--lea)}
+.caption .txt{flex:1;opacity:.96}
+.controls{background:var(--cream);border:1px solid var(--line);border-top:0;
+  border-radius:0 0 16px 16px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.icon{appearance:none;border:0;background:var(--green);color:#fff;border-radius:999px;
+  min-width:52px;height:52px;padding:0 10px;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+button.icon#play{width:68px;height:68px;font-size:1.35rem;margin:0 2px}
+button.icon:active{transform:scale(.97)}
+button.ghost{background:var(--green-2);width:auto;padding:0 12px;height:44px;font-size:.85rem;border-radius:10px;font-weight:600}
+.time{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);min-width:7.6rem;text-align:center;flex:1}
+.seek-wrap{position:relative;flex:1;min-width:100%;height:32px;display:flex;align-items:center}
+.marks{position:absolute;inset:0 0 0 0;pointer-events:none}
+.marks i{position:absolute;top:12px;width:2px;height:8px;background:#013025;opacity:.45;border-radius:1px}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:0;position:relative;z-index:1;background:transparent}
+.speed{display:flex;gap:6px;flex:1}
+.speed button,.tog{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;cursor:pointer;min-height:44px;font-weight:600}
+.speed button.on,.tog.on{background:var(--green);color:#fff;border-color:var(--green)}
+.resume{display:none;background:#e8f0ea;border:1px solid #c9ddd2;color:var(--green);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;align-items:center;justify-content:space-between;gap:8px}
+.resume.show{display:flex}
+.resume button{appearance:none;border:0;background:var(--green);color:#fff;border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px;font-weight:600}
+h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.chapters{display:flex;flex-direction:column;gap:6px}
+.chapters button{appearance:none;width:100%;text-align:left;border:1px solid var(--line);background:var(--cream);
+  border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:.95rem;min-height:48px;align-items:center}
+.chapters button.on{border-color:var(--accent);background:#e7f0ea;font-weight:600}
+.chapters .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.82rem;flex:0 0 auto}
+.strip-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:2px 0 8px;margin:0 -12px;padding-left:12px;padding-right:12px}
+.thumbs{display:flex;gap:8px;width:max-content}
+.thumbs button{appearance:none;border:2px solid transparent;background:transparent;padding:0;cursor:pointer;border-radius:10px;overflow:hidden;text-align:left;width:148px;scroll-snap-align:start;flex:0 0 auto}
+.thumbs button.on{border-color:var(--accent)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#01231c}
+.thumbs span{display:block;font-size:.68rem;color:var(--muted);padding:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{margin-top:22px;font-size:.75rem;color:var(--muted)}
+@media (min-width:800px){
+  header h1{font-size:1.25rem}
+  .caption{font-size:1rem;padding:12px 16px}
+  button.icon{min-width:48px;height:48px}
+  button.icon#play{width:60px;height:60px}
+  .thumbs button{width:168px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Klinische Psychologie</h1>
+      <p>Lernpodcast mit Folien · Ergo 24</p>
+    </div>
+  </header>
+  <div class="stage">
+    <img id="slide" alt="Aktuelle Folie" width="1280" height="720">
+  </div>
+  <div class="controls" style="border-radius:0;padding:0;border:0">
+    <div class="caption" id="captionBar">
+      <span class="who lea" id="who">Lea</span>
+      <span class="txt" id="cap">Bereit zum Starten.</span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="resume" id="resume">
+      <span id="resumeTxt"></span>
+      <span>
+        <button type="button" id="resumeYes">Weiterhören</button>
+        <button type="button" id="resumeNo" style="background:#6b7a74">Von vorn</button>
+      </span>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button type="button" class="icon" id="back" title="15 Sekunden zurück" aria-label="15 Sekunden zurück">−15</button>
+      <button type="button" class="icon" id="play" title="Abspielen" aria-label="Abspielen oder Pause">▶</button>
+      <button type="button" class="icon" id="fwd" title="15 Sekunden vor" aria-label="15 Sekunden vor">+15</button>
+    </div>
+    <div class="row">
+      <span class="time" id="time">0:00 / 23:33</span>
+      <div class="speed" id="speeds">
+        <button type="button" data-r="1" class="on">1×</button>
+        <button type="button" data-r="1.25">1,25×</button>
+        <button type="button" data-r="1.5">1,5×</button>
+      </div>
+      <button type="button" class="tog on" id="capToggle" aria-pressed="true">Text</button>
+    </div>
+    <div class="seek-wrap">
+      <div class="marks" id="marks"></div>
+      <input type="range" id="seek" min="0" max="1412.9" step="0.1" value="0" aria-label="Position">
+    </div>
+  </div>
+  <h2>Kapitel</h2>
+  <div class="chapters" id="chapters"></div>
+  <h2>Folien</h2>
+  <div class="strip-wrap" id="stripWrap">
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <footer>Inhalt nur aus dem Lernzettel. Folien wechseln automatisch mit dem Podcast. Die Seite ist nur über den Link gedacht, bitte nicht öffentlich teilen.</footer>
+  <audio id="audio" preload="metadata" playsinline src="audio/podcast.mp3"></audio>
+</div>
+<script>
+const DATA = {"duration":1412.937,"cues":[{"t":0.0,"slide":1,"label":"Klinische Psychologie – Lernpodcast"},{"t":38.991,"slide":2,"label":"Kapitel 1: Gegenstandsbereiche"},{"t":51.648,"slide":3,"label":"Psyche bei Körperkrankheit und Krisen"},{"t":82.859,"slide":4,"label":"Drei Aufgaben: feststellen, vorbeugen, behandeln"},{"t":114.999,"slide":5,"label":"Kapitel 1: Beispiele, Merke und Quiz"},{"t":162.273,"slide":6,"label":"Kapitel 2: Begriffe psychische und emotionale Verhaltensstörung"},{"t":172.376,"slide":7,"label":"Kriterien einer psychischen Störung"},{"t":214.872,"slide":8,"label":"Keine Störung? Abgrenzung und Fall Birgit"},{"t":255.974,"slide":9,"label":"Was als Störung gilt, ist kultur- und normabhängig"},{"t":288.043,"slide":10,"label":"Verhaltensstörung vs. emotionale Störung"},{"t":317.65,"slide":11,"label":"Fall Herr Zobel"},{"t":342.567,"slide":12,"label":"Kapitel 2: Merke und Quiz"},{"t":372.819,"slide":13,"label":"Kapitel 3: Unterschied psychische und neurotische Störung"},{"t":391.42,"slide":14,"label":"Neurose vs. Psychose"},{"t":405.377,"slide":15,"label":"Merkmale der neurotischen Störung nach Kraiker (1977)"},{"t":440.882,"slide":16,"label":"Psychose: Was der Lernzettel offen lässt"},{"t":459.715,"slide":17,"label":"Begriff Neurose heute und Ätiologie"},{"t":492.226,"slide":18,"label":"Kapitel 3: Merke und Quiz"},{"t":524.476,"slide":19,"label":"Kapitel 4: Beratung mit Anlaufstellen"},{"t":533.232,"slide":20,"label":"Kennzeichen und Anlaufstellen der Beratung"},{"t":563.096,"slide":21,"label":"Vier Phasen des Beratungsprozesses"},{"t":603.709,"slide":22,"label":"Kapitel 4: Beispiel, Merke und Quiz"},{"t":640.953,"slide":23,"label":"Kapitel 5: Psychotherapeutische Verfahren im Überblick"},{"t":663.315,"slide":24,"label":"Drei ausgeführte Verfahren"},{"t":690.554,"slide":25,"label":"Kassenleistung? Und der Name Gesprächspsychotherapie"},{"t":726.641,"slide":26,"label":"Verhaltenstherapie: klassische Konditionierung"},{"t":768.741,"slide":27,"label":"Verhaltenstherapie: operante Verfahren"},{"t":793.239,"slide":28,"label":"Kapitel 5: Merke und Quiz"},{"t":822.888,"slide":29,"label":"Kapitel 6: Resilienz und Vulnerabilität"},{"t":836.706,"slide":30,"label":"Risiko- und Schutzfaktoren"},{"t":867.567,"slide":31,"label":"Vulnerabilitäts-Stress-Modell nach Ciompi"},{"t":892.994,"slide":32,"label":"Expressed Emotion, Merke und Quiz"},{"t":954.923,"slide":33,"label":"Kapitel 7: Störungsbilder der Vorträge im Überblick"},{"t":971.944,"slide":34,"label":"Autismus-Spektrum-Störung (F84)"},{"t":1005.22,"slide":35,"label":"Demenz: Oberbegriff, Formen, Zahlen"},{"t":1029.58,"slide":36,"label":"Alzheimer: drei Stadien"},{"t":1069.636,"slide":37,"label":"Essstörungen: drei Formen"},{"t":1117.798,"slide":38,"label":"Schizophrenie (F20): Zahlen und Symptome"},{"t":1154.231,"slide":39,"label":"Schizophrenie: Verlauf und Prognose"},{"t":1198.003,"slide":40,"label":"Angststörungen (F40/F41)"},{"t":1219.622,"slide":41,"label":"Zwang (F42) und somatoforme Störungen"},{"t":1262.257,"slide":42,"label":"Abhängigkeit (F10–F19)"},{"t":1289.728,"slide":43,"label":"Alkoholabhängigkeit: vier Phasen"},{"t":1318.499,"slide":44,"label":"Stigmatisierung – die „zweite Krankheit“"},{"t":1331.11,"slide":45,"label":"Kapitel 7: Merke und Quiz"},{"t":1380.774,"slide":46,"label":"Zum Schluss: Lerntipps"}],"chapters":[{"t":0.0,"id":"Intro","title":"Begrüßung"},{"t":38.991,"id":"Kapitel 1","title":"Gegenstandsbereiche"},{"t":162.273,"id":"Kapitel 2","title":"Begriffe und Kriterien"},{"t":372.819,"id":"Kapitel 3","title":"Neurose und Psychose"},{"t":524.476,"id":"Kapitel 4","title":"Beratung und Anlaufstellen"},{"t":640.953,"id":"Kapitel 5","title":"Psychotherapeutische Verfahren"},{"t":822.888,"id":"Kapitel 6","title":"Resilienz und Vulnerabilität"},{"t":954.923,"id":"Kapitel 7","title":"Störungsbilder"},{"t":1380.774,"id":"Schluss","title":"Lerntipps"}],"captions":[{"t":0.0,"end":0.438,"speaker":"Lea","text":"Hey."},{"t":0.438,"end":1.86,"speaker":"Lea","text":"Schön, dass du dabei bist."},{"t":1.86,"end":4.924,"speaker":"Lea","text":"Das hier ist ein Lernpodcast zur klinischen Psychologie."},{"t":4.924,"end":9.52,"speaker":"Lea","text":"Kein steifer Vortrag, eher so, als würden wir uns den Lernzettel zusammen vornehmen."},{"t":9.87,"end":10.465,"speaker":"Jonas","text":"Genau."},{"t":10.465,"end":12.472,"speaker":"Jonas","text":"Ich bin Jonas, das ist Lea."},{"t":12.472,"end":16.189,"speaker":"Jonas","text":"Wir gehen die sieben Kapitel der Reihe nach durch."},{"t":16.189,"end":22.285,"speaker":"Jonas","text":"Immer mit einer einfachen Erklärung, einem Alltagsbeispiel, einem kurzen Merksatz."},{"t":22.285,"end":26.076,"speaker":"Jonas","text":"Und nach jedem Kapitel kommt eine kleine Quizfrage."},{"t":26.076,"end":29.793,"speaker":"Jonas","text":"Dann ist kurz Pause, und danach kommt die Antwort."},{"t":30.143,"end":32.666,"speaker":"Lea","text":"Alles, was wir sagen, steht so im Lernzettel."},{"t":32.666,"end":35.637,"speaker":"Lea","text":"Wo der Lernzettel eine Lücke hat, sagen wir das auch."},{"t":35.637,"end":36.085,"speaker":"Lea","text":"Bereit?"},{"t":36.085,"end":37.991,"speaker":"Lea","text":"Dann starten wir mit Kapitel eins."},{"t":38.991,"end":42.926,"speaker":"Jonas","text":"Die klinische Psychologie hat drei Gegenstandsbereiche."},{"t":42.926,"end":45.073,"speaker":"Jonas","text":"Erstens: psychische Störungen."},{"t":45.073,"end":49.008,"speaker":"Jonas","text":"Zweitens: psychische Aspekte körperlicher Erkrankungen."},{"t":49.008,"end":51.298,"speaker":"Jonas","text":"Und drittens: psychische Krisen."},{"t":51.648,"end":53.759,"speaker":"Lea","text":"Die mittleren merkt man sich leicht."},{"t":53.759,"end":57.454,"speaker":"Lea","text":"Eine schwere körperliche Krankheit belastet oft auch die Seele."},{"t":57.454,"end":66.369,"speaker":"Lea","text":"Im Lernzettel stehen zum Beispiel Krebserkrankungen, HIV und AIDS, Seh-, Hör- und Sprachbehinderungen, koronare Herzkrankheiten und Querschnittslähmung."},{"t":66.719,"end":71.435,"speaker":"Jonas","text":"Und Krisen sind seelische Belastungsreaktionen durch äußere Umstände."},{"t":71.435,"end":77.998,"speaker":"Jonas","text":"Zum Beispiel Scheidung, Arbeitsplatzverlust, schwere Erkrankungen oder traumatische Erfahrungen."},{"t":77.998,"end":82.509,"speaker":"Jonas","text":"Das ist ein eigener Bereich, nicht automatisch schon eine Störung."},{"t":82.859,"end":84.293,"speaker":"Lea","text":"Dazu kommen drei Aufgaben."},{"t":84.293,"end":90.469,"speaker":"Lea","text":"Diagnostik sammelt Informationen, beschreibt den Ist-Zustand und hilft bei der Entscheidung über die Behandlung."},{"t":90.469,"end":94.219,"speaker":"Lea","text":"Prävention soll Gesundheit fördern und den drei Bereichen vorbeugen."},{"t":94.219,"end":100.506,"speaker":"Lea","text":"Behandlung ist professionelle psychologische Hilfe, also zum Beispiel Beratung, Psychotherapie und Rehabilitation."},{"t":100.856,"end":108.655,"speaker":"Jonas","text":"Kleiner, aber wichtiger Unterschied: Bei typischen Problemsituationen kann Beratung die zentrale Hilfe sein."},{"t":108.655,"end":112.627,"speaker":"Jonas","text":"Bei psychischen Störungen ist oft Psychotherapie nötig."},{"t":112.627,"end":114.649,"speaker":"Jonas","text":"Beratung kann dann ergänzen."},{"t":114.999,"end":119.346,"speaker":"Lea","text":"Stell dir vor, jemand hat gerade seinen Job verloren und steht völlig neben sich."},{"t":119.346,"end":120.688,"speaker":"Lea","text":"Das kann eine Krise sein."},{"t":120.688,"end":125.088,"speaker":"Lea","text":"Oder jemand lebt nach einer Querschnittslähmung mit einer enormen seelischen Last."},{"t":125.088,"end":128.791,"speaker":"Lea","text":"Das gehört zu den psychischen Aspekten einer körperlichen Erkrankung."},{"t":129.141,"end":130.661,"speaker":"Jonas","text":"Merke: Drei Felder."},{"t":130.661,"end":136.419,"speaker":"Jonas","text":"Störungen, Psyche bei Körperkrankheit, und Krisen durch äußere Umstände."},{"t":136.419,"end":140.658,"speaker":"Jonas","text":"Und drei Aufgaben: feststellen, vorbeugen, behandeln."},{"t":141.008,"end":142.576,"speaker":"Lea","text":"Kurze Frage zum Mitdenken."},{"t":142.576,"end":145.771,"speaker":"Lea","text":"Welche drei Gegenstandsbereiche nennt der Lernzettel?"},{"t":145.771,"end":147.278,"speaker":"Lea","text":"Überleg kurz, wir warten."},{"t":150.778,"end":157.947,"speaker":"Jonas","text":"Genau: psychische Störungen, psychische Aspekte körperlicher Erkrankungen, und psychische Krisen."},{"t":157.947,"end":161.273,"speaker":"Jonas","text":"Nicht nur „die Störungen“, sondern alle drei."},{"t":162.273,"end":164.447,"speaker":"Lea","text":"Kapitel zwei wird oft prüfungsrelevant."},{"t":164.447,"end":172.026,"speaker":"Lea","text":"Die WHO hat den Begriff „psychische Störung“ eingeführt, um den problematischen Gebrauch von „Krankheit“ oder „Erkrankung“ zu vermeiden."},{"t":172.376,"end":178.436,"speaker":"Jonas","text":"Eine Störung liegt nicht vor, nur weil sich jemand einen Tag lang ungewöhnlich verhält."},{"t":178.436,"end":182.267,"speaker":"Jonas","text":"Die prüfungsrelevanten Kriterien müssen zusammenkommen."},{"t":182.267,"end":188.049,"speaker":"Jonas","text":"Dazu gehören: eine erhebliche Normabweichung, und das über einen längeren Zeitraum."},{"t":188.049,"end":189.303,"speaker":"Jonas","text":"Dazu Leidensdruck."},{"t":189.303,"end":193.482,"speaker":"Jonas","text":"Und eine Beeinträchtigung für die Person oder ihre Umgebung."},{"t":193.482,"end":201.493,"speaker":"Jonas","text":"Auch dysfunktionales Verhalten gehört dazu: alltägliche Handlungen können nicht mehr hinreichend verrichtet werden."},{"t":201.843,"end":205.996,"speaker":"Lea","text":"Eine Gefährdung der Person oder der Umwelt zählt ebenfalls zu den Kriterien."},{"t":205.996,"end":208.62,"speaker":"Lea","text":"Sie muss aber nicht bei jeder Störung vorliegen."},{"t":208.62,"end":214.522,"speaker":"Lea","text":"Beispiele im Lernzettel: eine Selbstmorddrohung, oder eine lebensbedrohliche Gewichtsabnahme bei Magersucht."},{"t":214.872,"end":218.326,"speaker":"Jonas","text":"Typische Abgrenzungen, die man sich merken sollte."},{"t":218.326,"end":221.849,"speaker":"Jonas","text":"Ein einzelner sehr trauriger Tag ist keine Störung."},{"t":221.849,"end":227.721,"speaker":"Jonas","text":"Ungewöhnliches Verhalten ohne Leidensdruck ist in der Regel keine psychische Störung."},{"t":227.721,"end":237.116,"speaker":"Jonas","text":"Und soziale Abweichungen oder Konflikte allein, ohne persönliche Beeinträchtigung, sollen nicht als psychische Störung angesehen werden."},{"t":237.466,"end":240.027,"speaker":"Lea","text":"Dann das Beispiel Birgit aus dem Lernzettel."},{"t":240.027,"end":244.042,"speaker":"Lea","text":"Birgit weint, hat Angst, ist hoffnungslos und bleibt der Arbeit fern."},{"t":244.042,"end":245.614,"speaker":"Lea","text":"Das weicht von der Norm ab."},{"t":245.614,"end":249.804,"speaker":"Lea","text":"Aber kurz zuvor hat sie Mann und Kind bei einem Verkehrsunfall verloren."},{"t":249.804,"end":255.624,"speaker":"Lea","text":"Dann ist das Verhalten als Trauerprozess nachvollziehbar, und nicht als psychische Störung zu sehen."},{"t":255.974,"end":260.084,"speaker":"Jonas","text":"Was als Störung gilt, ist außerdem kultur- und normabhängig."},{"t":260.084,"end":271.525,"speaker":"Jonas","text":"Homosexualität galt vor etwa vierzig Jahren noch als psychische Störung und wurde Anfang der neunzehnhundertsiebziger Jahre aus den Klassifikationssystemen gestrichen."},{"t":271.525,"end":282.966,"speaker":"Jonas","text":"Störungen sollen auch nicht nur als „Krankheit“ in einer „gesunden“ Umgebung aufgefasst werden, sondern auch als Sichtbarwerden einer gesamtgesellschaftlichen Tendenz."},{"t":282.966,"end":287.693,"speaker":"Jonas","text":"Einige Wissenschaftler sprechen lieber von fehlangepasstem Verhalten."},{"t":288.043,"end":293.894,"speaker":"Lea","text":"In der ICD gibt es neben „psychische Störung“ auch „Verhaltensstörung“ und „emotionale Störung“."},{"t":293.894,"end":296.028,"speaker":"Lea","text":"Beide sind nicht organisch bedingt."},{"t":296.028,"end":303.525,"speaker":"Lea","text":"Verhaltensstörung äußert sich vorwiegend im Verhalten, zum Beispiel krankhaftes Stehlen, Einnässen, Einkoten oder Stottern."},{"t":303.525,"end":311.51,"speaker":"Lea","text":"Emotionale Störung äußert sich hauptsächlich im Erleben, zum Beispiel inadäquate Affekte, Depressionen, Manien oder Angststörungen."},{"t":311.51,"end":317.3,"speaker":"Lea","text":"Den Begriff „emotionale Verhaltensstörung“ als eigene Bezeichnung gibt es in den Notizen nicht."},{"t":317.65,"end":319.646,"speaker":"Jonas","text":"Und noch der Fall Herr Zobel."},{"t":319.646,"end":327.766,"speaker":"Jonas","text":"Nach einer Busreise hat er einen starken Toilettengang-Zwang, vermeidet Bus- und Autofahrten und isoliert sich sozial."},{"t":327.766,"end":330.656,"speaker":"Jonas","text":"Man soll prüfen, ob eine Störung vorliegt."},{"t":330.656,"end":335.748,"speaker":"Jonas","text":"Wichtig: Eine ausgearbeitete Lösung ist in den Unterlagen nicht enthalten."},{"t":335.748,"end":342.217,"speaker":"Jonas","text":"Du kannst die Kriterien anlegen, darfst aber keine offizielle Lösung aus der Quelle behaupten."},{"t":342.567,"end":345.389,"speaker":"Lea","text":"Merke: Mehrere Kriterien müssen zusammenkommen."},{"t":345.389,"end":347.97,"speaker":"Lea","text":"Nicht jeder schlechte Tag ist eine Störung."},{"t":347.97,"end":350.972,"speaker":"Lea","text":"Und immer den Zusammenhang kennen, wie bei Birgit."},{"t":351.322,"end":357.76,"speaker":"Jonas","text":"Quizfrage: Warum wird Birgits Verhalten im Lernzettel nicht als psychische Störung gesehen?"},{"t":357.76,"end":358.892,"speaker":"Jonas","text":"Kurze Denkpause."},{"t":362.392,"end":367.763,"speaker":"Lea","text":"Weil sie Mann und Kind verloren hat, und das Verhalten dann als Trauerprozess nachvollziehbar ist."},{"t":367.763,"end":369.681,"speaker":"Lea","text":"Die Zeichen allein würden täuschen."},{"t":369.681,"end":371.819,"speaker":"Lea","text":"Der Zusammenhang ändert die Einordnung."},{"t":372.819,"end":379.474,"speaker":"Jonas","text":"Ein Klassiker in Prüfungen: Die neurotische Störung ist keine Gegenseite zur psychischen Störung."},{"t":379.474,"end":381.121,"speaker":"Jonas","text":"Sie ist eine Form davon."},{"t":381.121,"end":383.797,"speaker":"Jonas","text":"Psychische Störung ist der Oberbegriff."},{"t":383.797,"end":391.07,"speaker":"Jonas","text":"Dazu gehören neurotische Störungen, Psychosen, und auch organisch bedingte Störungen, zum Beispiel Demenz."},{"t":391.42,"end":396.961,"speaker":"Lea","text":"Der wichtige Unterschied: Bei der neurotischen Störung bleibt der Realitätsbezug erhalten."},{"t":396.961,"end":400.286,"speaker":"Lea","text":"Beispiele sind Angst, Zwang und somatoforme Störungen."},{"t":400.286,"end":403.549,"speaker":"Lea","text":"Bei der Psychose ist der Bezug zur Realität verloren."},{"t":403.549,"end":405.027,"speaker":"Lea","text":"Beispiel: Schizophrenie."},{"t":405.377,"end":412.324,"speaker":"Jonas","text":"Kraiker hat neunzehnhundertsiebenundsiebzig typische Merkmale der neurotischen Störung beschrieben."},{"t":412.324,"end":415.201,"speaker":"Jonas","text":"Die Betroffenen leiden unter der Störung."},{"t":415.201,"end":418.288,"speaker":"Jonas","text":"Sie können sich in der Realität orientieren."},{"t":418.288,"end":426.077,"speaker":"Jonas","text":"Es gibt eine gewisse Kontrollierbarkeit, zum Beispiel können sie sich der angstauslösenden Situation entziehen."},{"t":426.077,"end":430.638,"speaker":"Jonas","text":"Handlungsergebnisse lassen sich in bestimmtem Umfang vorhersagen."},{"t":430.638,"end":440.532,"speaker":"Jonas","text":"Und oft erleben sie das Verhalten subjektiv als nicht veränderbar: Sie wissen, dass es unsinnig ist, können es aber nicht willentlich ändern."},{"t":440.882,"end":444.768,"speaker":"Lea","text":"Zwei Lücken im Lernzettel, die du nicht als fertige Tabelle lernen sollst."},{"t":444.768,"end":449.336,"speaker":"Lea","text":"Die Ursache einer Psychose wird in den Unterlagen nicht als festes Schema festgehalten."},{"t":449.336,"end":454.849,"speaker":"Lea","text":"Kontrollierbarkeit und Organisierbarkeit sind für die Psychose in der Tabelle nicht gesondert formuliert."},{"t":454.849,"end":459.365,"speaker":"Lea","text":"Und Leidensdruck wird in der Definition der Psychose nicht als Pflichtmerkmal genannt."},{"t":459.715,"end":468.269,"speaker":"Jonas","text":"Prüfungshinweis: In aktuellen Klassifikationssystemen wurde der Begriff Neurose als Ursachenbegriff fallengelassen."},{"t":468.269,"end":476.898,"speaker":"Jonas","text":"In der I C D zehn-Übersicht kommt er aber noch vor, als Gruppe „neurotische, Belastungs- und somatoforme Störungen“."},{"t":477.248,"end":481.643,"speaker":"Lea","text":"Ätiologie meint die Lehre von den Ursachen und Entstehungsbedingungen."},{"t":481.643,"end":484.782,"speaker":"Lea","text":"Psychische Störungen gelten heute als multikausal."},{"t":484.782,"end":491.876,"speaker":"Lea","text":"Der Lernzettel nennt tiefenpsychologische, lernpsychologische, kognitive, humanistische und systemische Theorien."},{"t":492.226,"end":496.126,"speaker":"Jonas","text":"Merke: Neurose ist eine Form, nicht das Gegenteil."},{"t":496.126,"end":502.443,"speaker":"Jonas","text":"Bei Neurose bleibt der Realitätsbezug erhalten, bei der Psychose ist er verloren."},{"t":502.793,"end":506.984,"speaker":"Lea","text":"Quizfrage: Was unterscheidet eine Psychose laut Lernzettel besonders?"},{"t":506.984,"end":508.32,"speaker":"Lea","text":"Wieder kurz überlegen."},{"t":511.82,"end":514.288,"speaker":"Jonas","text":"Der Bezug zur Realität ist verloren."},{"t":514.288,"end":518.814,"speaker":"Jonas","text":"Nicht: „es gibt immer eine fest nachgewiesene organische Ursache“."},{"t":518.814,"end":523.476,"speaker":"Jonas","text":"Die hält der Lernzettel nämlich gerade nicht als festes Schema fest."},{"t":524.476,"end":528.782,"speaker":"Lea","text":"Psychologische Beratung ist professionelle Hilfe für Menschen in Problemsituationen."},{"t":528.782,"end":532.882,"speaker":"Lea","text":"Sie soll vorhandene Ressourcen aufdecken und gemeinsam neue Lösungen erarbeiten."},{"t":533.232,"end":543.82,"speaker":"Jonas","text":"Die Kennzeichen merkt man sich gut: freiwillig, zeitlich begrenzt, Hilfe zur Selbsthilfe, gemeinsam Lösungen erarbeiten, und die Ratsuchenden beteiligen sich aktiv."},{"t":544.17,"end":555.21,"speaker":"Lea","text":"Typische Schwerpunkte im Lernzettel: Paar- und Familienberatung, Erziehungsberatung, Schulberatung, Drogenberatung, Schuldnerberatung, Schwangerschaftskonfliktberatung und Telefonseelsorge."},{"t":555.21,"end":559.884,"speaker":"Lea","text":"Was nicht in den Unterlagen steht: konkrete lokale Adressen oder Telefonnummern."},{"t":559.884,"end":562.746,"speaker":"Lea","text":"Die also bitte nicht aus dem Lernzettel erfinden."},{"t":563.096,"end":570.417,"speaker":"Jonas","text":"Der Beratungsprozess wird in vier Phasen beschrieben, vor allem übertragen auf die Drogenberatung."},{"t":570.417,"end":577.812,"speaker":"Jonas","text":"Erstens die Kontakt- und Motivationsphase: Vertrauen aufbauen, Motivation klären, Beratungsvertrag."},{"t":577.812,"end":587.0,"speaker":"Jonas","text":"Zweitens die Entzugsphase: körperlicher Entzug, oft mit medizinischer Unterstützung, und psychische Begleitung ist wichtig."},{"t":587.0,"end":593.797,"speaker":"Jonas","text":"Drittens die Entwöhnungsphase: neue Verhaltensweisen und Lebensperspektiven, oft stationär."},{"t":593.797,"end":603.359,"speaker":"Jonas","text":"Und viertens die Nachsorge- und Adaptionsphase: Rückfallprophylaxe und Wiedereingliederung in Alltag, Beruf und soziales Umfeld."},{"t":603.709,"end":607.204,"speaker":"Lea","text":"Stell dir vor, jemand kommt freiwillig in die Drogenberatung."},{"t":607.204,"end":609.724,"speaker":"Lea","text":"Zuerst geht es um Vertrauen und den Vertrag."},{"t":609.724,"end":615.969,"speaker":"Lea","text":"Erst danach folgt der körperliche Entzug, dann der Aufbau eines neuen Alltags, und zum Schluss die Nachsorge."},{"t":616.319,"end":621.856,"speaker":"Jonas","text":"Merke: Beratung ist freiwillig, begrenzt und Hilfe zur Selbsthilfe."},{"t":621.856,"end":626.815,"speaker":"Jonas","text":"Die Reihenfolge ist: Kontakt, Entzug, Entwöhnung, Nachsorge."},{"t":627.165,"end":630.741,"speaker":"Lea","text":"Quizfrage: Welche Phase folgt im Modell auf die Entzugsphase?"},{"t":634.241,"end":635.604,"speaker":"Jonas","text":"Die Entwöhnungsphase."},{"t":635.604,"end":639.953,"speaker":"Jonas","text":"Nicht direkt die Nachsorge, und nicht noch einmal die Kontaktphase."},{"t":640.953,"end":652.278,"speaker":"Jonas","text":"Der Lernzettel nennt analytische Therapie, Verhaltenstherapie, klientenzentrierte Psychotherapie, kognitive Therapie und systemische Therapie."},{"t":652.278,"end":660.971,"speaker":"Jonas","text":"Achtung: Kognitive und systemische Therapie werden nur genannt und in den Unterlagen nicht weiter ausgeführt."},{"t":660.971,"end":662.965,"speaker":"Jonas","text":"Dazu nichts dazuerfinden."},{"t":663.315,"end":665.3,"speaker":"Lea","text":"Ausgeführt werden vor allem drei."},{"t":665.3,"end":672.278,"speaker":"Lea","text":"Die Psychoanalyse nach Sigmund Freud: unbewusste Konflikte und verdrängte Erfahrungen sollen bewusst gemacht werden."},{"t":672.278,"end":678.955,"speaker":"Lea","text":"Die Verhaltenstherapie, Grundlage sind die Lerntheorien: unerwünschtes Verhalten abbauen, erwünschtes aufbauen."},{"t":678.955,"end":686.053,"speaker":"Lea","text":"Und die Gesprächspsychotherapie nach Carl Rogers: Der Mensch kann sich selbst entfalten, wenn die Bedingungen stimmen."},{"t":686.053,"end":690.204,"speaker":"Lea","text":"Die Haltung ist Empathie, Wertschätzung und Kongruenz, also Echtheit."},{"t":690.554,"end":691.561,"speaker":"Jonas","text":"Und die Kasse?"},{"t":691.561,"end":696.671,"speaker":"Jonas","text":"Analytische Therapie ist wissenschaftlich anerkannt und Kassenleistung."},{"t":696.671,"end":698.542,"speaker":"Jonas","text":"Verhaltenstherapie ebenso."},{"t":698.542,"end":706.529,"speaker":"Jonas","text":"Die Gesprächspsychotherapie ist wissenschaftlich anerkannt, aber keine Leistung der gesetzlichen Krankenkassen."},{"t":706.879,"end":711.788,"speaker":"Lea","text":"Der Name Gesprächspsychotherapie ist in Deutschland fest mit Reinhard Tausch verbunden."},{"t":711.788,"end":714.779,"speaker":"Lea","text":"Er hat den Ansatz von Rogers ins Deutsche übertragen."},{"t":714.779,"end":717.206,"speaker":"Lea","text":"Der Lernzettel nennt das eine Art Tarnname."},{"t":717.206,"end":726.291,"speaker":"Lea","text":"Damit sollte das Verfahren alltagssprachlich verständlicher und weniger vorbelastet wirken als „klientenzentrierte Psychotherapie“ oder „non-direktive Therapie“."},{"t":726.641,"end":732.237,"speaker":"Jonas","text":"In der Verhaltenstherapie gibt es Verfahren der klassischen Konditionierung."},{"t":732.237,"end":741.736,"speaker":"Jonas","text":"Gegenkonditionierung: Eine angstauslösende Situation wird mit einer unvereinbaren Reaktion verknüpft, typischerweise Entspannung."},{"t":741.736,"end":748.216,"speaker":"Jonas","text":"Systematische Desensibilisierung: Angsthierarchie, Entspannung, schrittweise Annäherung."},{"t":748.216,"end":760.512,"speaker":"Jonas","text":"Flooding oder Implosion: Die Person wird mit der stärksten Angstsituation konfrontiert, bis die Angst nachlässt, und nur unter sorgfältiger therapeutischer Begleitung."},{"t":760.512,"end":768.391,"speaker":"Jonas","text":"Die Aversionstherapie, also die Kopplung mit unangenehmen Reizen, bezeichnet der Lernzettel als umstritten."},{"t":768.741,"end":771.345,"speaker":"Lea","text":"Operant heißt: an den Konsequenzen ansetzen."},{"t":771.345,"end":776.731,"speaker":"Lea","text":"Differenzielle Verstärkung: erwünschtes Verhalten belohnen, unerwünschtes nicht verstärken."},{"t":776.731,"end":782.472,"speaker":"Lea","text":"Shaping: ein Zielverhalten in kleinen Schritten aufbauen und jeden Annäherungsschritt verstärken."},{"t":782.472,"end":792.889,"speaker":"Lea","text":"Hinweis im Lernzettel: Kontinuierliche Verstärkung eignet sich besonders zum Aufbau neuen Verhaltens, intermittierende Verstärkung macht Verhalten besonders löschungsresistent."},{"t":793.239,"end":795.479,"speaker":"Jonas","text":"Merke: Freud, Unbewusstes."},{"t":795.479,"end":797.547,"speaker":"Jonas","text":"Lerntheorien, Verhalten."},{"t":797.547,"end":799.097,"speaker":"Jonas","text":"Rogers, Beziehung."},{"t":799.097,"end":805.128,"speaker":"Jonas","text":"Und: Gesprächspsychotherapie ist anerkannt, aber keine Kassenleistung."},{"t":805.478,"end":811.84,"speaker":"Lea","text":"Quizfrage: Welches der drei ausgeführten Verfahren ist anerkannt, aber keine Leistung der gesetzlichen Krankenkasse?"},{"t":815.34,"end":817.333,"speaker":"Jonas","text":"Die Gesprächspsychotherapie."},{"t":817.333,"end":821.888,"speaker":"Jonas","text":"Analytische Therapie und Verhaltenstherapie sind Kassenleistung."},{"t":822.888,"end":825.245,"speaker":"Lea","text":"Resilienz ist psychische Widerstandskraft."},{"t":825.245,"end":829.454,"speaker":"Lea","text":"Schwierige Situationen werden ohne dauerhafte Beeinträchtigung überstanden."},{"t":829.454,"end":836.356,"speaker":"Lea","text":"Vulnerabilität ist das Gegenstück: Verletzlichkeit, also geringe psychische Widerstandskraft gegenüber starken Belastungen."},{"t":836.706,"end":842.267,"speaker":"Jonas","text":"Risikofaktoren erhöhen die Wahrscheinlichkeit für eine psychische Störung."},{"t":842.267,"end":846.926,"speaker":"Jonas","text":"Schutzfaktoren mindern das Risiko oder puffern Belastungen ab."},{"t":846.926,"end":858.199,"speaker":"Jonas","text":"Im Lernzettel sind als Risikofaktoren unter anderem prä-, peri- und postnatale Faktoren sowie chronische Erkrankungen notiert, zum Teil schwer lesbar."},{"t":858.199,"end":867.217,"speaker":"Jonas","text":"Als Schutzfaktoren ausdrücklich genannt: Selbstwirksamkeit, hohe Intelligenz, festes soziales Netz, Freunde und Familie."},{"t":867.567,"end":873.475,"speaker":"Lea","text":"Das Vulnerabilitäts-Stress-Modell nach Ciompi wurde vor allem an der Schizophrenie entwickelt."},{"t":873.475,"end":876.869,"speaker":"Lea","text":"Ob eine Störung ausbricht, hängt vom Zusammenspiel ab."},{"t":876.869,"end":880.451,"speaker":"Lea","text":"Hohe Vulnerabilität plus hohe Belastung: erhöhtes Risiko."},{"t":880.451,"end":884.348,"speaker":"Lea","text":"Hohe Vulnerabilität, aber geringe Belastung: das Risiko sinkt."},{"t":884.348,"end":888.747,"speaker":"Lea","text":"Geringe Vulnerabilität, auch bei höherer Belastung: oft keine Störung."},{"t":888.747,"end":892.644,"speaker":"Lea","text":"Geringe Vulnerabilität und geringe Belastung: geringes Risiko."},{"t":892.994,"end":897.91,"speaker":"Jonas","text":"Ein besonderer Belastungsfaktor im Umfeld ist Expressed Emotion."},{"t":897.91,"end":908.588,"speaker":"Jonas","text":"Damit ist ein stark emotionsgeladenes Familienklima gemeint: übermäßige Kritik, Feindseligkeit oder übermäßiges emotionales Überengagement."},{"t":908.588,"end":913.428,"speaker":"Jonas","text":"Für vulnerable Personen kann das eine relevante Belastung sein."},{"t":913.778,"end":919.172,"speaker":"Lea","text":"Stell dir vor, jemand ist sehr verletzlich und lebt in einem Familienklima mit ständiger Kritik."},{"t":919.172,"end":923.948,"speaker":"Lea","text":"Im Modell ist das genau die Kombination aus hoher Vulnerabilität und hoher Belastung."},{"t":924.298,"end":930.673,"speaker":"Jonas","text":"Merke: Nicht die Verletzlichkeit allein entscheidet, sondern das Zusammenspiel mit Stress."},{"t":930.673,"end":938.323,"speaker":"Jonas","text":"Und Expressed Emotion ist Kritik, Feindseligkeit oder zu viel Überengagement, nicht einfach „viele Gefühle“."},{"t":938.673,"end":942.11,"speaker":"Lea","text":"Quizfrage: Wann ist das Risiko laut Ciompi besonders erhöht?"},{"t":945.61,"end":948.533,"speaker":"Jonas","text":"Bei hoher Vulnerabilität und hoher Belastung."},{"t":948.533,"end":953.923,"speaker":"Jonas","text":"Nicht schon bei jeder kleinen Alltagsbelastung, unabhängig von der Verletzlichkeit."},{"t":954.923,"end":956.903,"speaker":"Lea","text":"Kapitel sieben ist das längste."},{"t":956.903,"end":961.438,"speaker":"Lea","text":"Wir gehen die Vortrags-Störungsbilder der Reihe nach durch, aber knapp."},{"t":961.438,"end":964.44,"speaker":"Lea","text":"Zuerst die Autismus-Spektrum-Störung, kurz ASS."},{"t":964.44,"end":971.594,"speaker":"Lea","text":"Sie ist eine tiefgreifende neurologische Entwicklungsstörung und steht in der I C D zehn unter F vierundachtzig."},{"t":971.944,"end":988.29,"speaker":"Jonas","text":"Drei Hauptmerkmale: qualitative Beeinträchtigung der sozialen Interaktion, qualitative Beeinträchtigung der Kommunikation, und begrenzte, repetitive und stereotype Verhaltensmuster, Interessen und Aktivitäten."},{"t":988.29,"end":991.731,"speaker":"Jonas","text":"Eine allgemeingültige Ursache gibt es nicht."},{"t":991.731,"end":999.239,"speaker":"Jonas","text":"Die Therapie endet nicht in der Praxis: Angehörige, Schule und Umfeld müssen eingebunden werden."},{"t":999.239,"end":1004.87,"speaker":"Jonas","text":"Und in der Kommunikation: keine Ironie, keine Witze, keine Sprichwörter."},{"t":1005.22,"end":1005.955,"speaker":"Lea","text":"Dann Demenz."},{"t":1005.955,"end":1007.425,"speaker":"Lea","text":"Das ist ein Oberbegriff."},{"t":1007.425,"end":1015.388,"speaker":"Lea","text":"Alzheimer ist die häufigste Form, mit schleichendem Verlauf, Eiweißablagerungen, sterbenden Nervenzellen und schrumpfendem Gehirn."},{"t":1015.388,"end":1023.228,"speaker":"Lea","text":"Die vaskuläre Demenz ist die zweithäufigste, Folge von Durchblutungsstörungen, oft nach Schlaganfällen, häufig eher stufenweise."},{"t":1023.228,"end":1029.23,"speaker":"Lea","text":"zweitausendeinundzwanzig lebten in Deutschland etwa eine Komma acht Millionen Menschen mit Demenz."},{"t":1029.58,"end":1031.699,"speaker":"Jonas","text":"Alzheimer hat drei Stadien."},{"t":1031.699,"end":1038.447,"speaker":"Jonas","text":"Früh: Kurzzeitgedächtnis und Wortfindung lassen nach, der Alltag ist oft noch möglich."},{"t":1038.447,"end":1043.626,"speaker":"Jonas","text":"Mitte: zunehmende Orientierungslosigkeit, Alltagshilfe wird nötig."},{"t":1043.626,"end":1049.119,"speaker":"Jonas","text":"Spät: weitgehender Verlust geistiger Fähigkeiten, Pflegebedürftigkeit."},{"t":1049.119,"end":1056.495,"speaker":"Jonas","text":"In der Unterlage steht eine typische Überlebenszeit von neun Jahren ab Diagnose, die schwankt."},{"t":1056.495,"end":1059.948,"speaker":"Jonas","text":"Wichtig: Nicht jede Demenz ist irreversibel."},{"t":1059.948,"end":1066.226,"speaker":"Jonas","text":"Ein Beispiel für eine potenziell reversible Ursache ist Vitamin Be zwölf-Mangel."},{"t":1066.226,"end":1069.286,"speaker":"Jonas","text":"Ergotherapie arbeitet stadienangepasst."},{"t":1069.636,"end":1071.319,"speaker":"Lea","text":"Essstörungen: drei Formen."},{"t":1071.319,"end":1078.244,"speaker":"Lea","text":"Anorexia nervosa: selbst herbeigeführtes Untergewicht, große Angst vor Zunahme, gestörte Körperwahrnehmung."},{"t":1078.244,"end":1086.205,"speaker":"Lea","text":"Sie gilt als tödlichste psychische Erkrankung, Sterberate zehn bis fünfzehn Prozent, Heilung oft etwa fünf bis sechs Jahre."},{"t":1086.205,"end":1092.677,"speaker":"Lea","text":"Bulimia nervosa: wiederholte Essanfälle mit gegensteuernden Maßnahmen, Gewicht oft im Normalbereich."},{"t":1092.677,"end":1098.243,"speaker":"Lea","text":"Binge-Eating: Essanfälle ohne regelmäßig gegensteuernde Maßnahmen, häufig Übergewicht."},{"t":1098.593,"end":1107.475,"speaker":"Jonas","text":"Ursachen können genetisch, familiär interaktionell, soziokulturell und in der individuellen Vulnerabilität liegen."},{"t":1107.475,"end":1117.448,"speaker":"Jonas","text":"Der Circulus vitiosus läuft oft über geringes Selbstwertgefühl, Diät, Essanfall, Erbrechen und Schuldgefühle, und dann von vorn."},{"t":1117.798,"end":1120.335,"speaker":"Lea","text":"Schizophrenie, I C D zehn F zwanzig."},{"t":1120.335,"end":1124.211,"speaker":"Lea","text":"Prävalenz etwa einem Prozent, Inzidenz eins zu tausend."},{"t":1124.211,"end":1131.47,"speaker":"Lea","text":"Männer sind etwas häufiger betroffen, Verhältnis eins Komma einundvierzig zu eins, Stand der Unterlage."},{"t":1131.47,"end":1137.038,"speaker":"Lea","text":"Plus- oder Positivsymptome kommen hinzu, zum Beispiel Wahn und Halluzinationen."},{"t":1137.038,"end":1146.834,"speaker":"Lea","text":"Minus- oder Negativsymptome gehen verloren oder flachen ab, zum Beispiel Antriebslosigkeit, sozialer Rückzug, Sprachverarmung, also Alogie."},{"t":1146.834,"end":1153.881,"speaker":"Lea","text":"Formen: paranoid F zwanzig Punkt null, hebephren F zwanzig Punkt eins, kataton F zwanzig Punkt zwei."},{"t":1154.231,"end":1158.515,"speaker":"Jonas","text":"Schneider unterscheidet Symptome ersten und zweiten Ranges."},{"t":1158.515,"end":1163.09,"speaker":"Jonas","text":"Bleuler unterscheidet Grundsymptome und akzessorische Symptome."},{"t":1163.09,"end":1176.959,"speaker":"Jonas","text":"Der Verlauf nach Hahlweg und Dose: Prodromalphase mit unspezifischen Vorboten, dann die aktive oder floride Phase mit eindeutigen psychotischen Symptomen, dann ein Residuum mit Restsymptomen."},{"t":1176.959,"end":1192.933,"speaker":"Jonas","text":"Die Prognose im Lernzettel, Stand neunzehnhundertachtundneunzig: etwa fünfundzwanzig Prozent weitgehende Besserung, fünfzig Prozent wiederholte Episoden oder Restsymptome, fünfundzwanzig Prozent chronisch oder ungünstig."},{"t":1192.933,"end":1197.653,"speaker":"Jonas","text":"In der Ergotherapie werden unter anderem IPT und Cogpack genannt."},{"t":1198.003,"end":1203.515,"speaker":"Lea","text":"Neurotische Störungen noch einmal: keine organische Ursache, Realitätsbezug erhalten."},{"t":1203.515,"end":1207.276,"speaker":"Lea","text":"Angststörungen stehen unter F vierzig und F einundvierzig."},{"t":1207.276,"end":1214.863,"speaker":"Lea","text":"Der Kreislauf: Angst führt zu Vermeidung, Vermeidung entlastet kurzfristig, langfristig bleibt oder wächst die Angst."},{"t":1214.863,"end":1219.272,"speaker":"Lea","text":"Typische Therapie: kognitive Verhaltenstherapie, oft mit Exposition."},{"t":1219.622,"end":1222.218,"speaker":"Jonas","text":"Zwangsstörungen, F zweiundvierzig."},{"t":1222.218,"end":1226.342,"speaker":"Jonas","text":"Zwangsgedanken sind ich-dyston, also als fremd erlebt."},{"t":1226.342,"end":1233.673,"speaker":"Jonas","text":"Therapie der Wahl ist die kognitive Verhaltenstherapie mit Exposition und Reaktionsverhinderung."},{"t":1233.673,"end":1241.157,"speaker":"Jonas","text":"Nach Absetzen einer Medikation nennt der Lernzettel ein Rückfallrisiko von bis zu neunzig Prozent."},{"t":1241.157,"end":1248.183,"speaker":"Jonas","text":"Die Prognose: Bei fünfzig bis siebzig Prozent kann eine deutliche Linderung erreicht werden."},{"t":1248.533,"end":1251.89,"speaker":"Lea","text":"Somatoforme Störungen sind in der Unterlage kürzer gehalten."},{"t":1251.89,"end":1254.8,"speaker":"Lea","text":"Sie äußern sich körperlich, ohne organische Ursache."},{"t":1254.8,"end":1257.878,"speaker":"Lea","text":"Die Beschwerden sind für die Betroffenen trotzdem real."},{"t":1257.878,"end":1261.907,"speaker":"Lea","text":"Bei andauernder Befürchtung, zu erkranken, spricht man von Hypochondrie."},{"t":1262.257,"end":1265.73,"speaker":"Jonas","text":"Abhängigkeit steht unter F zehn bis F neunzehn."},{"t":1265.73,"end":1272.677,"speaker":"Jonas","text":"Innerhalb eines Jahres müssen mindestens drei der I C D zehn- oder WHO-Kriterien erfüllt sein."},{"t":1272.677,"end":1279.18,"speaker":"Jonas","text":"Die genaue Liste ist in der Unterlage nur per Quellenlink genannt, nicht ausgeschrieben."},{"t":1279.18,"end":1281.397,"speaker":"Jonas","text":"Also nicht auswendig erfinden."},{"t":1281.397,"end":1289.378,"speaker":"Jonas","text":"Es gibt physische und psychische Abhängigkeit, stoffgebunden oder stoffungebunden, zum Beispiel Glücksspiel."},{"t":1289.728,"end":1297.857,"speaker":"Lea","text":"Unbehandelt hat die Alkoholabhängigkeit vier Phasen: voralkoholische Phase, Anfangsphase, kritische Phase und chronische Phase."},{"t":1297.857,"end":1301.634,"speaker":"Lea","text":"Nicht verwechseln mit der Prodromalphase der Schizophrenie."},{"t":1301.634,"end":1305.667,"speaker":"Lea","text":"Ohne Therapie sinkt die Lebenserwartung um etwa fünfzehn Jahre."},{"t":1305.667,"end":1310.596,"speaker":"Lea","text":"Bei konsequenter Therapie können bis zu siebzig Prozent rehabilitiert werden."},{"t":1310.596,"end":1313.156,"speaker":"Lea","text":"Ergotherapie arbeitet immer individuell."},{"t":1313.156,"end":1318.149,"speaker":"Lea","text":"Haltung unter anderem: Empathie, Wertschätzung, Echtheit, Respekt und Annahme."},{"t":1318.499,"end":1325.856,"speaker":"Jonas","text":"Und zum Schluss, das ist kein eigenes Störungsbild: Stigmatisierung wird als „zweite Krankheit“ beschrieben."},{"t":1325.856,"end":1330.76,"speaker":"Jonas","text":"Gemeint sind Vorurteile, Ausgrenzung und Scham, die zusätzlich belasten."},{"t":1331.11,"end":1336.75,"speaker":"Lea","text":"Merke fürs große Kapitel: ASS hat drei Hauptmerkmale und keine allgemeingültige Ursache."},{"t":1336.75,"end":1339.698,"speaker":"Lea","text":"Alzheimer schleicht, vaskulär oft stufenweise."},{"t":1339.698,"end":1341.812,"speaker":"Lea","text":"Anorexie ist die tödlichste Form."},{"t":1341.812,"end":1351.041,"speaker":"Lea","text":"Schizophrenie: Plus kommt hinzu, Minus geht verloren, Prognose fünfundzwanzig zu fünfzig zu fünfundzwanzig, Stand neunzehnhundertachtundneunzig."},{"t":1351.041,"end":1353.028,"speaker":"Lea","text":"Vermeidung hält Angst am Leben."},{"t":1353.028,"end":1354.373,"speaker":"Lea","text":"Zwang ist ich-dyston."},{"t":1354.373,"end":1359.949,"speaker":"Lea","text":"Abhängigkeit: mindestens drei Kriterien in einem Jahr, die Liste selbst nicht erfinden."},{"t":1360.299,"end":1361.486,"speaker":"Jonas","text":"Letzte Quizfrage."},{"t":1361.486,"end":1369.447,"speaker":"Jonas","text":"Welche Essstörung gilt laut Lernzettel als die tödlichste psychische Erkrankung, und welche Sterberate steht dort?"},{"t":1372.947,"end":1376.939,"speaker":"Lea","text":"Anorexia nervosa, mit einer Sterberate von zehn bis fünfzehn Prozent."},{"t":1376.939,"end":1379.774,"speaker":"Lea","text":"Die Heilung dauert oft etwa fünf bis sechs Jahre."},{"t":1380.774,"end":1382.684,"speaker":"Jonas","text":"Das waren die sieben Kapitel."},{"t":1382.684,"end":1387.624,"speaker":"Jonas","text":"Wenn du etwas wiederholst, nimm lieber kurze Runden statt alles auf einmal."},{"t":1387.624,"end":1402.508,"speaker":"Jonas","text":"Und wo der Lernzettel eine Lücke hat, bleib ehrlich: keine Zobel-Lösung erfinden, keine Adressen, keine selbst ergänzte Kriterienliste zur Abhängigkeit, und kognitive und systemische Therapie nur so weit, wie sie genannt sind."},{"t":1402.858,"end":1408.09,"speaker":"Lea","text":"Wenn du magst, hör dir einzelne Kapitel noch einmal an und beantworte die Quizfragen laut."},{"t":1408.09,"end":1409.253,"speaker":"Lea","text":"Wir sind dann still."},{"t":1409.253,"end":1410.648,"speaker":"Lea","text":"Viel Erfolg beim Lernen."},{"t":1410.648,"end":1411.171,"speaker":"Lea","text":"Bis bald."},{"t":1411.521,"end":1412.31,"speaker":"Jonas","text":"Bis bald."}]};
+const STORE = 'ergo24-klinpsy-web-v1';
+const N_SLIDES = DATA.cues.length;
+
+const audio = document.getElementById('audio');
+const slideEl = document.getElementById('slide');
+const whoEl = document.getElementById('who');
+const capEl = document.getElementById('cap');
+const captionBar = document.getElementById('captionBar');
+const playBtn = document.getElementById('play');
+const seek = document.getElementById('seek');
+const timeEl = document.getElementById('time');
+const marks = document.getElementById('marks');
+const chBox = document.getElementById('chapters');
+const thBox = document.getElementById('thumbs');
+const stripWrap = document.getElementById('stripWrap');
+const resume = document.getElementById('resume');
+const resumeTxt = document.getElementById('resumeTxt');
+const capToggle = document.getElementById('capToggle');
+
+seek.max = DATA.duration;
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function slideUrl(n){ return 'slides/slide-' + pad2(n) + '.jpg'; }
+function thumbUrl(n){ return 'thumbs/thumb-' + pad2(n) + '.jpg'; }
+function fmt(s){
+  s = Math.max(0, Math.floor(s||0));
+  return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+}
+function lastAt(list, t){
+  let hit = list[0], i;
+  for (i=0;i<list.length;i++){ if (list[i].t <= t+0.04) hit = list[i]; else break; }
+  return hit;
+}
+function captionAt(t){
+  for (const c of DATA.captions){ if (t >= c.t && t < c.end) return c; }
+  return lastAt(DATA.captions, t);
+}
+function parseStartTime(){
+  const q = new URLSearchParams(location.search).get('t');
+  const h = (location.hash||'').replace(/^#/, '');
+  const raw = q || (h.startsWith('t=') ? h.slice(2) : '');
+  if (!raw) return null;
+  if (/^\d+:\d+(\.\d+)?$/.test(raw)){
+    const [m,s] = raw.split(':');
+    return parseInt(m,10)*60 + parseFloat(s);
+  }
+  const n = parseFloat(raw);
+  return isFinite(n) ? n : null;
+}
+
+const preloaded = Object.create(null);
+function preload(n){
+  if (n<1 || n>N_SLIDES || preloaded[n]) return;
+  const img = new Image();
+  img.src = slideUrl(n);
+  preloaded[n] = img;
+}
+
+let curSlide = -1;
+let captionsOn = true;
+function showSlide(n){
+  if (n === curSlide) return;
+  curSlide = n;
+  slideEl.src = slideUrl(n);
+  slideEl.alt = 'Folie ' + n;
+  preload(n);
+  preload(n+1);
+  preload(n+2);
+  [...thBox.children].forEach((b,i)=>{
+    const on = i===n-1;
+    b.classList.toggle('on', on);
+    if (on){
+      const wr = stripWrap.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+      const target = stripWrap.scrollLeft + (br.left + br.width/2) - (wr.left + wr.width/2);
+      stripWrap.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+  });
+  updateMediaMeta();
+}
+function tick(){
+  const t = audio.currentTime || 0;
+  const cue = lastAt(DATA.cues, t);
+  showSlide(cue.slide);
+  const cap = captionAt(t);
+  if (cap){
+    whoEl.textContent = cap.speaker;
+    whoEl.className = 'who ' + cap.speaker.toLowerCase();
+    capEl.textContent = cap.text;
+  }
+  if (!seek.dragging) seek.value = t;
+  const dur = audio.duration && isFinite(audio.duration) ? audio.duration : DATA.duration;
+  timeEl.textContent = fmt(t) + ' / ' + fmt(dur);
+  const ch = lastAt(DATA.chapters, t);
+  [...chBox.children].forEach((b,i)=>b.classList.toggle('on', DATA.chapters[i]===ch));
+  updatePositionState();
+}
+function jump(t){
+  audio.currentTime = Math.max(0, Math.min(DATA.duration-0.05, t));
+  tick();
+  save();
+}
+function save(){
+  try{
+    localStorage.setItem(STORE, JSON.stringify({
+      t: audio.currentTime||0,
+      rate: audio.playbackRate||1,
+      captions: captionsOn,
+      at: Date.now()
+    }));
+  }catch(e){}
+}
+function loadStore(){
+  try{ return JSON.parse(localStorage.getItem(STORE)||'null'); }catch(e){ return null; }
+}
+function applyRate(rate){
+  if (!rate) return;
+  audio.playbackRate = rate;
+  [...document.getElementById('speeds').children].forEach(b=>b.classList.toggle('on', parseFloat(b.dataset.r)===rate));
+}
+function setCaptions(on){
+  captionsOn = !!on;
+  captionBar.classList.toggle('hidden', !captionsOn);
+  capToggle.classList.toggle('on', captionsOn);
+  capToggle.setAttribute('aria-pressed', captionsOn ? 'true' : 'false');
+  save();
+}
+
+DATA.chapters.forEach((ch)=>{
+  const b = document.createElement('button');
+  b.type='button';
+  const name = document.createElement('span');
+  name.textContent = ch.id + ' · ' + ch.title;
+  const tm = document.createElement('span');
+  tm.className = 't';
+  tm.textContent = fmt(ch.t);
+  b.appendChild(name);
+  b.appendChild(tm);
+  b.addEventListener('click', ()=>{ jump(ch.t); audio.play(); });
+  chBox.appendChild(b);
+  const m = document.createElement('i');
+  m.style.left = (ch.t / DATA.duration * 100) + '%';
+  marks.appendChild(m);
+});
+DATA.cues.forEach((cue)=>{
+  const b = document.createElement('button');
+  b.type='button';
+  b.title = cue.label;
+  const img = document.createElement('img');
+  img.alt = 'Folie ' + cue.slide;
+  img.src = thumbUrl(cue.slide);
+  img.loading = 'lazy';
+  img.width = 240;
+  img.height = 135;
+  const span = document.createElement('span');
+  span.textContent = 'Folie ' + cue.slide + ' · ' + fmt(cue.t);
+  b.appendChild(img);
+  b.appendChild(span);
+  b.addEventListener('click', ()=>{ jump(cue.t); audio.play(); });
+  thBox.appendChild(b);
+});
+
+function setupMediaSession(){
+  if (!('mediaSession' in navigator)) return;
+  const ms = navigator.mediaSession;
+  const bind = (action, fn)=>{ try{ ms.setActionHandler(action, fn); }catch(e){} };
+  bind('play', ()=> audio.play());
+  bind('pause', ()=> audio.pause());
+  bind('seekbackward', (d)=> jump((audio.currentTime||0) - (d && d.seekOffset ? d.seekOffset : 15)));
+  bind('seekforward', (d)=> jump((audio.currentTime||0) + (d && d.seekOffset ? d.seekOffset : 15)));
+  bind('seekto', (d)=>{ if (d && typeof d.seekTime==='number') jump(d.seekTime); });
+  bind('previoustrack', ()=>{
+    const t = audio.currentTime||0;
+    let prev = DATA.chapters[0];
+    for (const ch of DATA.chapters){ if (ch.t < t-1.2) prev = ch; }
+    jump(prev.t);
+  });
+  bind('nexttrack', ()=>{
+    const t = audio.currentTime||0;
+    const next = DATA.chapters.find(ch => ch.t > t+0.4);
+    if (next) jump(next.t);
+  });
+  updateMediaMeta();
+}
+function updateMediaMeta(){
+  if (!('mediaSession' in navigator)) return;
+  const cue = DATA.cues.find(c=>c.slide===curSlide) || DATA.cues[0];
+  try{
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: cue.label,
+      artist: 'Klinische Psychologie · Lernpodcast',
+      album: 'Ergo 24',
+      artwork: [
+        { src: new URL(thumbUrl(cue.slide), location.href).href, sizes: '240x135', type: 'image/jpeg' },
+        { src: new URL(slideUrl(cue.slide), location.href).href, sizes: '1280x720', type: 'image/jpeg' }
+      ]
+    });
+  }catch(e){}
+}
+function updatePositionState(){
+  if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+  const dur = audio.duration && isFinite(audio.duration) ? audio.duration : DATA.duration;
+  const pos = audio.currentTime||0;
+  try{
+    navigator.mediaSession.setPositionState({
+      duration: dur,
+      playbackRate: audio.playbackRate || 1,
+      position: Math.min(pos, dur)
+    });
+  }catch(e){}
+}
+
+showSlide(1);
+tick();
+setupMediaSession();
+
+playBtn.addEventListener('click', ()=>{
+  if (audio.paused) audio.play(); else audio.pause();
+});
+document.getElementById('back').addEventListener('click', ()=> jump((audio.currentTime||0)-15));
+document.getElementById('fwd').addEventListener('click', ()=> jump((audio.currentTime||0)+15));
+seek.addEventListener('pointerdown', ()=> seek.dragging=true);
+seek.addEventListener('pointerup', ()=> seek.dragging=false);
+seek.addEventListener('input', ()=> { jump(parseFloat(seek.value)); });
+document.getElementById('speeds').addEventListener('click', ev=>{
+  const btn = ev.target.closest('button[data-r]');
+  if (!btn) return;
+  applyRate(parseFloat(btn.dataset.r));
+  save();
+});
+capToggle.addEventListener('click', ()=> setCaptions(!captionsOn));
+audio.addEventListener('play', ()=>{
+  playBtn.textContent='❚❚';
+  playBtn.setAttribute('aria-label','Pause');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+});
+audio.addEventListener('pause', ()=>{
+  playBtn.textContent='▶';
+  playBtn.setAttribute('aria-label','Abspielen');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  save();
+});
+audio.addEventListener('timeupdate', tick);
+audio.addEventListener('ended', ()=>{ playBtn.textContent='▶'; save(); });
+audio.addEventListener('loadedmetadata', tick);
+setInterval(()=>{ if (!audio.paused) save(); }, 4000);
+
+document.addEventListener('keydown', ev=>{
+  if (ev.target.matches('input,textarea,button')) return;
+  if (ev.code==='Space'){ ev.preventDefault(); playBtn.click(); }
+  if (ev.code==='ArrowLeft') jump((audio.currentTime||0)-15);
+  if (ev.code==='ArrowRight') jump((audio.currentTime||0)+15);
+});
+
+const st = loadStore();
+const startT = parseStartTime();
+if (st && typeof st.captions === 'boolean') setCaptions(st.captions);
+if (st && st.rate && st.rate!==1) applyRate(st.rate);
+
+if (startT != null){
+  jump(startT);
+} else if (st && st.t > 8 && st.t < DATA.duration-8){
+  resume.classList.add('show');
+  resumeTxt.textContent = 'Zuletzt bei '+fmt(st.t)+' aufgehört. Weiterhören?';
+  document.getElementById('resumeYes').onclick = ()=>{ resume.classList.remove('show'); if (st.rate) applyRate(st.rate); jump(st.t); audio.play(); };
+  document.getElementById('resumeNo').onclick = ()=>{ resume.classList.remove('show'); jump(0); };
+}
+
+window.__player = {
+  jump, tick,
+  get state(){ return {t: audio.currentTime||0, slide: curSlide, caption: capEl.textContent, speaker: whoEl.textContent, label: (DATA.cues.find(c=>c.slide===curSlide)||{}).label, paused: audio.paused}; },
+  cues: DATA.cues,
+  duration: DATA.duration
+};
+</script>
+</body>
+</html>
